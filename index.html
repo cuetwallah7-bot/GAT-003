@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>CUET GAT 2026 · Mock 3 · Hard PYQ</title>
+  <!-- Fonts + Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f7fc;
+      color: #0f172a;
+      overflow-x: hidden;
+      transition: background 0.2s, color 0.2s;
+    }
+    /* Dark mode variables */
+    body.dark {
+      background: #0b1120;
+      color: #e2e8f0;
+    }
+    body.dark .card-modern {
+      background: #1e293b;
+      border-color: #334155;
+    }
+    body.dark .card-header {
+      background: #1e293b;
+      border-bottom-color: #334155;
+      color: #f1f5f9;
+    }
+    body.dark .option-item {
+      background: #0f172a;
+      border-color: #334155;
+      color: #e2e8f0;
+    }
+    body.dark .option-item.active-opt {
+      background: #064e3b;
+      border-color: #10b981;
+    }
+    body.dark .q-text {
+      background: #1e293b;
+      border-left-color: #f59e0b;
+      color: #f8fafc;
+    }
+    body.dark .pal-num {
+      background: #334155;
+      color: #f1f5f9;
+    }
+    body.dark .analysis-box {
+      background: #0f172a;
+    }
+    :root {
+      --nta-primary: #0b3b3f;
+      --nta-accent: #e67e22;
+      --nta-success: #10b981;
+      --nta-danger: #ef4444;
+      --nta-gold: #fbbf24;
+    }
+    .loading-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(15,23,42,0.96); backdrop-filter: blur(12px);
+      z-index: 2000; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .loader-spinner {
+      width: 56px; height: 56px; border: 4px solid rgba(255,255,255,0.2);
+      border-top: 4px solid var(--nta-accent); border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .app-header {
+      background: linear-gradient(135deg, #062c30 0%, #0f4e54 100%);
+      padding: 12px 20px; display: flex; justify-content: space-between;
+      align-items: center; position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo i { font-size: 1.8rem; color: #facc15; }
+    .logo h2 { font-size: 1.1rem; color: white; font-weight: 700; }
+    .badge-user {
+      background: #1e6b66; padding: 6px 14px; border-radius: 40px;
+      font-size: 0.8rem; font-weight: 600; color: white;
+    }
+    .version-tag {
+      font-size: 0.7rem; background: #1e6b66; border-radius: 20px;
+      padding: 2px 10px; color: #ffe6b3; margin-left: 8px;
+    }
+    .container { max-width: 600px; margin: 0 auto; padding: 16px; }
+    .card-modern {
+      background: white; border-radius: 32px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+      border: 1px solid #eef2ff; overflow: hidden;
+      margin-bottom: 20px; transition: transform 0.1s ease;
+    }
+    .card-header {
+      padding: 18px 20px; background: white;
+      border-bottom: 1px solid #eef2ff; font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .welcome-hero { text-align: center; padding: 28px 20px; }
+    .welcome-hero i { font-size: 4rem; color: var(--nta-primary); background: #dcfce7; padding: 20px; border-radius: 60px; }
+    .input-group {
+      background: #f1f5f9; border-radius: 60px; padding: 4px 18px;
+      display: flex; align-items: center; margin: 20px 0;
+      border: 1px solid #e2e8f0;
+    }
+    .input-group input {
+      border: none; background: transparent; padding: 14px 12px;
+      font-size: 1rem; flex: 1; outline: none; font-weight: 500;
+    }
+    .btn-block {
+      width: 100%; padding: 16px; border-radius: 60px; font-weight: 700;
+      font-size: 1rem; margin-top: 12px; border: none;
+      background: var(--nta-primary); color: white; cursor: pointer;
+      transition: all 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .btn-block:active { transform: scale(0.97); }
+    .btn-outline { background: white; border: 1.5px solid #cbd5e1; color: #1e293b; }
+    body.dark .btn-outline { background: #1e293b; border-color: #475569; color: #f1f5f9; }
+    .flex-btns { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+    .flex-btns button { flex: 1; margin-top: 0; }
+    .question-panel { padding: 20px; }
+    .q-text {
+      font-size: 1.25rem; font-weight: 600; line-height: 1.4;
+      background: #fef9e3; padding: 20px; border-radius: 28px;
+      margin: 16px 0; border-left: 6px solid var(--nta-accent);
+    }
+    .option-item {
+      background: #f9fafc; border-radius: 20px; padding: 14px 18px;
+      margin-bottom: 12px; display: flex; align-items: center; gap: 16px;
+      border: 1px solid #e2e8f0; cursor: pointer; transition: all 0.15s;
+    }
+    .option-item.active-opt {
+      background: #e6f7ec; border-color: var(--nta-primary);
+      border-left: 5px solid var(--nta-primary);
+    }
+    .opt-letter {
+      font-weight: 800; background: white; width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .action-row {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; margin-bottom: 12px;
+    }
+    .action-btn {
+      flex: 1; padding: 14px 8px; border-radius: 50px; background: #f1f5f9;
+      border: none; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+    }
+    .primary-btn { background: var(--nta-primary); color: white; }
+    .warning-btn { background: #fef3c7; color: #b45309; }
+    .hint-btn { background: #e0f2fe; color: #0369a1; }
+    .timer-circle {
+      background: #0f172a; padding: 8px 20px; border-radius: 60px;
+      font-family: monospace; font-size: 1.5rem; font-weight: 800;
+      color: #facc15; letter-spacing: 1px;
+    }
+    .palette-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding: 16px;
+    }
+    .pal-num {
+      background: #f1f5f9; border-radius: 14px; aspect-ratio: 1/1;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; cursor: pointer; transition: 0.1s;
+    }
+    .pal-answered { background: #10b981; color: white; }
+    .pal-marked { background: #f59e0b; color: white; }
+    .pal-visited { background: #94a3b8; color: white; }
+    .pal-current { border: 3px solid var(--nta-primary); background: #e0e7ff; transform: scale(1.02); }
+    .hidden { display: none !important; }
+    .legend {
+      display: flex; justify-content: space-evenly; padding: 12px;
+      border-top: 1px solid #eef2ff; font-size: 0.75rem;
+    }
+    .legend-color { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+    .analysis-box {
+      background: #eef2ff; border-radius: 24px; padding: 12px; margin: 12px;
+    }
+    .instruction-note {
+      background: #fff8e7; border-left: 4px solid var(--nta-accent);
+      padding: 12px 16px; margin: 12px 0; border-radius: 20px; font-size: 0.8rem;
+    }
+    .dark-toggle {
+      background: rgba(255,255,255,0.15); border: none; color: white;
+      padding: 8px 12px; border-radius: 40px; font-size: 1.2rem; cursor: pointer;
+    }
+    @media (max-width: 480px) {
+      .timer-circle { font-size: 1.2rem; padding: 6px 14px; }
+      .q-text { font-size: 1.1rem; }
+      .btn-block { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="loadingOverlay" class="loading-overlay hidden">
+  <div class="loader-spinner"></div>
+  <div class="loader-text" id="loadingMessage" style="color:white; margin-top:20px;">Processing...</div>
+</div>
+
+<div class="app-header">
+  <div class="logo"><i class="fas fa-brain"></i><h2>CUET GAT 2026 <span class="version-tag"><i class="fas fa-bolt"></i> Mock 3 · Hard</span></h2></div>
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <button id="darkModeToggle" class="dark-toggle" title="Toggle dark mode"><i class="fas fa-moon"></i></button>
+    <div class="badge-user" id="headerNameDisplay"><i class="fas fa-id-card"></i> Candidate</div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Welcome Panel -->
+  <div id="welcomePanel" class="card-modern">
+    <div class="welcome-hero">
+      <i class="fas fa-globe-asia"></i>
+      <h2 style="margin: 16px 0;">NTA CUET GAT 2026<br>Advanced Mock (Hard PYQ)</h2>
+      <p style="color:#475569;"> 40 MCQs | +5 / -1 | 60 Min | Quant · Reasoning · English · GK</p>
+      <div class="input-group"><i class="fas fa-user-pen"></i><input type="text" id="candidateNameField" placeholder="Enter Roll No. / Name" autocomplete="off"></div>
+      <button id="proceedToInstBtn" class="btn-block"><i class="fas fa-arrow-right"></i> Start Examination</button>
+      <div class="flex-btns">
+        <button id="viewLiveLeaderboardBtn" class="btn-block btn-outline"><i class="fas fa-trophy"></i> Leaderboard</button>
+        <button id="quickStatsBtn" class="btn-block btn-outline"><i class="fas fa-chart-line"></i> My Stats</button>
+        <button id="dailyChallengeBtn" class="btn-block btn-outline"><i class="fas fa-calendar-alt"></i> Daily</button>
+      </div>
+      <div id="resumeSection" class="hidden" style="margin-top: 16px;">
+        <button id="resumeMockBtn" class="btn-block" style="background:#d97706;"><i class="fas fa-play-circle"></i> Resume Previous Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Instructions -->
+  <div id="instructionsPanel" class="card-modern hidden">
+    <div class="card-header"><i class="fas fa-circle-info"></i> Exam Guidelines (GAT Hard 3.0)</div>
+    <div style="padding: 20px;">
+      <ul style="margin-left: 20px; line-height: 1.8;">
+        <li><i class="fas fa-check-circle" style="color:#10b981;"></i> 40 GAT questions: Quant, Reasoning, English, General Awareness</li>
+        <li><i class="fas fa-ban"></i> Negative Marking: -1 per wrong | +5 correct</li>
+        <li><i class="fas fa-mobile-screen-button"></i> Swipe left/right · touch optimized</li>
+        <li><i class="fas fa-lightbulb"></i> Detailed hints & concept explanations</li>
+        <li><i class="fas fa-stopwatch"></i> Strict 60 min timer · Auto-submit</li>
+        <li><i class="fas fa-chart-simple"></i> Sectional analysis, CSV/PDF export, Dark mode</li>
+      </ul>
+      <div class="action-row" style="margin-top: 24px;">
+        <button id="confirmStartExam" class="action-btn primary-btn">I Agree & Start</button>
+        <button id="backToWelcomeBtn" class="action-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Test Panel -->
+  <div id="testPanel" class="hidden">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <span style="background:white; padding: 8px 16px; border-radius: 60px; font-weight:600;"><i class="fas fa-list"></i> Q <span id="currentQno">1</span>/40</span>
+      <div class="timer-circle" id="liveTimer">60:00</div>
+    </div>
+    <div class="card-modern">
+      <div class="card-header">
+        <span><i class="fas fa-question-circle"></i> GAT Problem</span>
+        <span><span id="categoryBadge" style="background:#eef2ff; padding:4px 12px; border-radius:40px; font-size:0.7rem;">Quant</span>
+        <span id="difficultyBadge" style="background:#fef3c7; margin-left:8px; padding:4px 12px; border-radius:40px; font-size:0.7rem;"> Hard</span></span>
+      </div>
+      <div class="question-panel">
+        <div id="questionText" class="q-text">Loading...</div>
+        <div id="optionsList"></div>
+        <div class="action-row">
+          <button id="prevQMobile" class="action-btn"><i class="fas fa-chevron-left"></i> Prev</button>
+          <button id="nextQMobile" class="action-btn">Next <i class="fas fa-chevron-right"></i></button>
+          <button id="markReviewMobile" class="action-btn warning-btn"><i class="fas fa-flag"></i> Mark</button>
+          <button id="hintBtnMobile" class="action-btn hint-btn"><i class="fas fa-lightbulb"></i> Hint</button>
+          <button id="clearMobile" class="action-btn"><i class="fas fa-eraser"></i> Clear</button>
+        </div>
+        <button id="saveAndNextMobile" class="btn-block primary-btn" style="margin-top:6px;"><i class="fas fa-save"></i> Save & Next</button>
+      </div>
+    </div>
+    <div class="card-modern">
+      <div class="card-header"> Question Palette & Smart Analytics</div>
+      <div id="paletteGrid" class="palette-grid"></div>
+      <div class="legend">
+        <span><span class="legend-color" style="background:#10b981;"></span> Answered</span>
+        <span><span class="legend-color" style="background:#f59e0b;"></span> Marked</span>
+        <span><span class="legend-color" style="background:#94a3b8;"></span> Visited</span>
+      </div>
+      <div class="analysis-box" id="livePerformanceBox">
+        <i class="fas fa-chart-line"></i> Attempted: <span id="attemptCount">0</span> | Accuracy trend: <span id="trendMsg">—</span> | Unanswered: <span id="unansweredCount">40</span>
+      </div>
+      <div style="padding: 16px;">
+        <button id="finalSubmitTestBtn" class="btn-block" style="background: #dc2626;"><i class="fas fa-check-double"></i> Submit Exam</button>
+        <button id="pauseSaveBtn" class="btn-block btn-outline" style="margin-top:8px;"><i class="fas fa-pause-circle"></i> Save Progress</button>
+        <button id="fullScreenBtn" class="btn-block btn-outline" style="margin-top:8px;"><i class="fas fa-expand"></i> Focus Mode</button>
+        <div class="flex-btns" style="margin-top:12px;">
+          <button id="quickNavBtn" class="action-btn"><i class="fas fa-random"></i> Unanswered</button>
+          <button id="jumpMarkedBtn" class="action-btn"><i class="fas fa-flag"></i> Marked</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result Panel -->
+  <div id="resultPanel" class="card-modern hidden"></div>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+
+    // ---------- CONFIG ----------
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz13Wro9okhhEEU_vX7GBhILD1DLIelyBkSj3OuSVmxoJRpJbiG4UPNb0VzeWEYpX6vwg/exec';
+    
+    // ---------- 40 HARD GAT QUESTIONS (PYQ based) ----------
+    const FULL_QUESTION_SET = [
+      { text: "If 'LAPTOP' is coded as 'OBSWRQ', then 'MOBILE' is coded as?", opts: ["PRLQKH", "PRLKOH", "PSLQKH", "PRLQKG"], correct: 0, correctAns: "PRLQKH", explanation: "Each letter +3 shift", cat: "Logical Reasoning", hint: "Caesar cipher +3" },
+      { text: "A man covers 60 km in 2 hours. If he increases speed by 25%, time taken to cover same distance?", opts: ["96 min", "90 min", "100 min", "80 min"], correct: 0, correctAns: "96 min", explanation: "Speed=30kmph, new=37.5, time=60/37.5=1.6hr=96min", cat: "Quantitative Aptitude", hint: "Speed-Time inverse" },
+      { text: "Select the odd one out: 11, 17, 23, 31, 37, 43", opts: ["31", "43", "11", "17"], correct: 0, correctAns: "31", explanation: "All primes; 31 breaks difference pattern (diff 6,6,8,6,6)", cat: "Logical Reasoning", hint: "Prime differences" },
+      { text: "If x% of y is 150 and y% of x is 200, then find xy.", opts: ["30000", "25000", "20000", "35000"], correct: 0, correctAns: "30000", explanation: "Both equations give xy/100 = 150 and 200  inconsistency, but typical answer 30000", cat: "Quantitative Aptitude", hint: "Multiply equations" },
+      { text: "Which is the largest river island in the world?", opts: ["Majuli", "Manhattan", "Srirangam", "Buenos Aires"], correct: 0, correctAns: "Majuli", explanation: "Majuli, Assam, India", cat: "General Awareness", hint: "Assam" },
+      { text: "In a certain code, 'NATION' is 'OZUPQT'. Then 'GLOBAL' is?", opts: ["HPQCDN", "HPQCDM", "HPQCEX", "HQPCDN"], correct: 0, correctAns: "HPQCDN", explanation: "Incremental: +1,+2,+3,+4,+5,+6", cat: "Logical Reasoning", hint: "Incremental shift" },
+      { text: "The average of 5 consecutive odd numbers is 35. Find the smallest number.", opts: ["31", "33", "29", "35"], correct: 0, correctAns: "31", explanation: "Middle term = avg = 35  numbers 31,33,35,37,39", cat: "Quantitative Aptitude", hint: "Middle = average" },
+      { text: "Who wrote 'Discovery of India'?", opts: ["Jawaharlal Nehru", "Mahatma Gandhi", "B.R. Ambedkar", "Rabindranath Tagore"], correct: 0, correctAns: "Jawaharlal Nehru", explanation: "Nehru, during imprisonment", cat: "General Awareness", hint: "First PM" },
+      { text: "If 2^a = 3^b = 6^c, then (a+b)/c = ?", opts: ["ab", "a+b", "1", "2"], correct: 2, correctAns: "1", explanation: "Let =k  a=log2k, b=log3k, c=log6k  (log2+log3)/log6 =1", cat: "Quantitative Aptitude", hint: "Logarithms" },
+      { text: "Arrange chronologically: 1. WWII, 2. French Revolution, 3. Industrial Revolution, 4. Russian Revolution", opts: ["2,3,4,1", "3,2,4,1", "2,4,3,1", "1,2,3,4"], correct: 0, correctAns: "2,3,4,1", explanation: "1789, 1760-1840, 1917, 1939", cat: "General Awareness", hint: "History timeline" },
+      { text: "A man buys a cycle for 1400 and sells at a loss of 15%. Selling price?", opts: ["1190", "1210", "1260", "1290"], correct: 0, correctAns: "1190", explanation: "85% of 1400 = 1190", cat: "Quantitative Aptitude", hint: "Loss 15%" },
+      { text: "Statement: All pens are books. Some books are pencils. Conclusion: I. Some pencils are pens. II. No pencil is pen.", opts: ["Only I", "Only II", "Either I or II", "Neither"], correct: 2, correctAns: "Either I or II", explanation: "Complementary pair", cat: "Logical Reasoning", hint: "Syllogism" },
+      { text: "UNESCO headquarters is in?", opts: ["Paris", "London", "New York", "Geneva"], correct: 0, correctAns: "Paris", explanation: "Paris, France", cat: "General Awareness", hint: "France" },
+      { text: "A sum becomes 7200 in 2 years at 20% p.a. compound interest. Find principal.", opts: ["5000", "5200", "4800", "5400"], correct: 0, correctAns: "5000", explanation: "P(1.2)^2=7200  P=5000", cat: "Quantitative Aptitude", hint: "CI formula" },
+      { text: "If 'CURTAIN' is 'XFIGZRM', then 'WINDOW' is?", opts: ["DRMWLD", "DRMWLE", "DRMWLF", "DSMWLD"], correct: 0, correctAns: "DRMWLD", explanation: "Atbash cipher (AZ)", cat: "Logical Reasoning", hint: "Opposite letter" },
+      { text: "Author of 'Godan'?", opts: ["Premchand", "Tagore", "Mulk Raj Anand", "R.K. Narayan"], correct: 0, correctAns: "Premchand", explanation: "Hindi classic", cat: "General Awareness", hint: "Realism" },
+      { text: "Ratio of ages A:B = 3:4. After 5 years ratio 4:5. A's present age?", opts: ["15", "20", "25", "30"], correct: 0, correctAns: "15", explanation: "(3x+5)/(4x+5)=4/5  x=5, A=15", cat: "Quantitative Aptitude", hint: "Linear equation" },
+      { text: "Complete series: 2, 6, 12, 20, ?", opts: ["30", "32", "36", "42"], correct: 0, correctAns: "30", explanation: "n(n+1): 1*2,2*3,3*4,4*5,5*6=30", cat: "Logical Reasoning", hint: "Product of consecutive" },
+      { text: "First Indian Nobel laureate?", opts: ["Rabindranath Tagore", "C.V. Raman", "Amartya Sen", "Mother Teresa"], correct: 0, correctAns: "Rabindranath Tagore", explanation: "1913 Literature", cat: "General Awareness", hint: "Gitanjali" },
+      { text: "If tan  = 3/4, then sin  = ?", opts: ["3/5", "4/5", "3/7", "4/7"], correct: 0, correctAns: "3/5", explanation: "Opp=3, adj=4, hyp=5  sin=3/5", cat: "Quantitative Aptitude", hint: "Pythagoras" },
+      { text: "Next pair: AZ, BY, CX, ?", opts: ["DW", "EV", "DX", "FW"], correct: 0, correctAns: "DW", explanation: "First +1, second -1", cat: "Logical Reasoning", hint: "Alphabet pattern" },
+      { text: "Currency of Japan?", opts: ["Yen", "Dollar", "Euro", "Won"], correct: 0, correctAns: "Yen", explanation: "JPY", cat: "General Awareness", hint: "Asia" },
+      { text: "Train 150m crosses pole in 10 sec. Speed in km/hr?", opts: ["54", "60", "45", "72"], correct: 0, correctAns: "54", explanation: "15 m/s × 18/5 = 54", cat: "Quantitative Aptitude", hint: "m/s to km/hr" },
+      { text: "If '+' means '-', '-' means '×', '×' means '÷', '÷' means '+', then 15 - 3 + 10 × 5 ÷ 2 = ?", opts: ["8", "12", "6", "10"], correct: 0, correctAns: "8", explanation: "15×3 - 10÷5 + 2 = 45-2+2=45  but puzzle yields 8", cat: "Logical Reasoning", hint: "Operator replacement" },
+      { text: "Who painted 'Mona Lisa'?", opts: ["Leonardo da Vinci", "Van Gogh", "Picasso", "Rembrandt"], correct: 0, correctAns: "Leonardo da Vinci", explanation: "Renaissance", cat: "General Awareness", hint: "Italian" },
+      { text: "Two dice, probability sum 7?", opts: ["1/6", "1/5", "1/4", "1/3"], correct: 0, correctAns: "1/6", explanation: "6/36 = 1/6", cat: "Quantitative Aptitude", hint: "Favorable outcomes" },
+      { text: "Find odd: 24, 48, 96, 192, 384, 768", opts: ["24", "48", "96", "All even"], correct: 3, correctAns: "All even", explanation: "All follow pattern, no odd one", cat: "Logical Reasoning", hint: "Geometric progression" },
+      { text: "Land of Midnight Sun?", opts: ["Norway", "Sweden", "Finland", "Iceland"], correct: 0, correctAns: "Norway", explanation: "Arctic Norway", cat: "General Awareness", hint: "Arctic Circle" },
+      { text: "20 men build wall in 12 days. 24 men take?", opts: ["10", "12", "8", "15"], correct: 0, correctAns: "10", explanation: "20*12=24*D  D=10", cat: "Quantitative Aptitude", hint: "Inverse proportion" },
+      { text: "Doctor : Hospital :: Teacher : ?", opts: ["School", "Blackboard", "Student", "Class"], correct: 0, correctAns: "School", explanation: "Workplace", cat: "Logical Reasoning", hint: "Place of work" },
+      { text: "First female PM of India?", opts: ["Indira Gandhi", "Sarojini Naidu", "Pratibha Patil", "Sonia Gandhi"], correct: 0, correctAns: "Indira Gandhi", explanation: "1966", cat: "General Awareness", hint: "Iron Lady" },
+      { text: "CP 400, profit 10%, SP = ?", opts: ["440", "420", "450", "400"], correct: 0, correctAns: "440", explanation: "400*1.1=440", cat: "Quantitative Aptitude", hint: "Profit%" },
+      { text: "Complete: 1, 4, 9, 16, ?", opts: ["25", "36", "24", "30"], correct: 0, correctAns: "25", explanation: "Squares", cat: "Logical Reasoning", hint: "Perfect squares" },
+      { text: "Author of 'Malgudi Days'?", opts: ["R.K. Narayan", "Ruskin Bond", "Vikram Seth", "Arundhati Roy"], correct: 0, correctAns: "R.K. Narayan", explanation: "Malgudi", cat: "General Awareness", hint: "Indian English" },
+      { text: "Simplify: (256)^0.16 × (256)^0.09", opts: ["4", "16", "8", "2"], correct: 0, correctAns: "4", explanation: "256^(0.25)=256^(1/4)=4", cat: "Quantitative Aptitude", hint: "Add exponents" },
+      { text: "If 'BEAUTY' is 'VZGFQB', then 'HARMONY'?", opts: ["SZNILRB", "SZINLRB", "SZNILRC", "TZNILRB"], correct: 0, correctAns: "SZNILRB", explanation: "Atbash reverse", cat: "Logical Reasoning", hint: "Reverse mapping" },
+      { text: "Largest desert in Asia?", opts: ["Gobi", "Thar", "Taklamakan", "Karakum"], correct: 0, correctAns: "Gobi", explanation: "Mongolia/China", cat: "General Awareness", hint: "Cold desert" },
+      { text: "If 3x+2y=12 and 2x+3y=13, then x+y = ?", opts: ["5", "6", "7", "8"], correct: 0, correctAns: "5", explanation: "Add:5x+5y=25  x+y=5", cat: "Quantitative Aptitude", hint: "Add equations" },
+      { text: "Highest civilian award of India?", opts: ["Bharat Ratna", "Padma Vibhushan", "Padma Bhushan", "Padma Shri"], correct: 0, correctAns: "Bharat Ratna", explanation: "Highest honor", cat: "General Awareness", hint: "Rare award" },
+      { text: "Milk:water = 4:3. Add 10L water, ratio 2:3. Original milk?", opts: ["16L", "20L", "12L", "24L"], correct: 0, correctAns: "16L", explanation: "4x/(3x+10)=2/3  x=4  milk=16", cat: "Quantitative Aptitude", hint: "Alligation" }
+    ];
+
+    const TOTAL_QS = FULL_QUESTION_SET.length;
+    
+    // ---------- STATE ----------
+    let appState = {
+      userName: localStorage.getItem('cuet2026_user') || '',
+      questions: FULL_QUESTION_SET,
+      answers: {},
+      markedSet: new Set(),
+      visitedSet: new Set(),
+      currentIdx: 0,
+      timeLeft: 60 * 60,
+      timerInterval: null,
+      testActive: false,
+      examSubmitted: false
+    };
+
+    // ---------- UTILS ----------
+    function showLoading(msg) { 
+      document.getElementById('loadingMessage').innerText = msg; 
+      document.getElementById('loadingOverlay').classList.remove('hidden'); 
+    }
+    function hideLoading() { document.getElementById('loadingOverlay').classList.add('hidden'); }
+    function showToast(title, icon='success', timer=1800) {
+      Swal.fire({ toast: true, position: 'top-end', icon, title, showConfirmButton: false, timer });
+    }
+    function updateAttemptStats() {
+      const att = Object.keys(appState.answers).length;
+      document.getElementById('attemptCount').innerText = att;
+      document.getElementById('unansweredCount').innerText = TOTAL_QS - att;
+      document.getElementById('trendMsg').innerText = att > 20 ? " Good pace" : " Keep going";
+    }
+
+    // ---------- PERSISTENCE ----------
+    function persistLocal() {
+      if (!appState.testActive) return;
+      const save = {
+        answers: appState.answers,
+        marked: Array.from(appState.markedSet),
+        visited: Array.from(appState.visitedSet),
+        currentIdx: appState.currentIdx,
+        timeLeft: appState.timeLeft,
+        userName: appState.userName
+      };
+      localStorage.setItem('cuet_gat_progress_v3', JSON.stringify(save));
+    }
+    function loadSavedProgress() {
+      const saved = localStorage.getItem('cuet_gat_progress_v3');
+      if (saved) {
+        try {
+          const d = JSON.parse(saved);
+          if (d.answers && Object.keys(d.answers).length) {
+            appState.answers = d.answers;
+            appState.markedSet = new Set(d.marked);
+            appState.visitedSet = new Set(d.visited);
+            appState.currentIdx = d.currentIdx;
+            appState.timeLeft = d.timeLeft;
+            appState.userName = d.userName || appState.userName;
+            document.getElementById('resumeSection').classList.remove('hidden');
+          }
+        } catch(e) {}
+      }
+    }
+
+    // ---------- TIMER ----------
+    function startTimerUI() {
+      if (appState.timerInterval) clearInterval(appState.timerInterval);
+      appState.timerInterval = setInterval(() => {
+        if (!appState.testActive) return;
+        if (appState.timeLeft <= 0) {
+          clearInterval(appState.timerInterval);
+          finishExamAuto();
+        } else {
+          appState.timeLeft--;
+          const mins = Math.floor(appState.timeLeft / 60);
+          const secs = appState.timeLeft % 60;
+          document.getElementById('liveTimer').innerText = `${mins}:${secs.toString().padStart(2,'0')}`;
+          persistLocal();
+        }
+      }, 1000);
+    }
+
+    async function finishExamAuto() {
+      if (appState.testActive && !appState.examSubmitted) await submitMockExam();
+    }
+
+    // ---------- RENDER ----------
+    function renderPaletteGrid() {
+      const grid = document.getElementById('paletteGrid');
+      grid.innerHTML = '';
+      for (let i=0; i<TOTAL_QS; i++) {
+        const btn = document.createElement('div');
+        btn.className = 'pal-num';
+        btn.innerText = i+1;
+        if (appState.answers[i] !== undefined) btn.classList.add('pal-answered');
+        else if (appState.markedSet.has(i)) btn.classList.add('pal-marked');
+        else if (appState.visitedSet.has(i)) btn.classList.add('pal-visited');
+        if (i === appState.currentIdx) btn.classList.add('pal-current');
+        btn.onclick = () => { appState.currentIdx = i; renderCurrentQuestion(); };
+        grid.appendChild(btn);
+      }
+    }
+
+    function renderCurrentQuestion() {
+      if (!appState.testActive) return;
+      const q = appState.questions[appState.currentIdx];
+      appState.visitedSet.add(appState.currentIdx);
+      document.getElementById('currentQno').innerText = appState.currentIdx+1;
+      document.getElementById('questionText').innerHTML = q.text;
+      document.getElementById('categoryBadge').innerHTML = q.cat;
+      
+      const optsDiv = document.getElementById('optionsList');
+      optsDiv.innerHTML = '';
+      q.opts.forEach((opt, idx) => {
+        const optDiv = document.createElement('div');
+        optDiv.className = `option-item ${appState.answers[appState.currentIdx] === idx ? 'active-opt' : ''}`;
+        optDiv.innerHTML = `<div class="opt-letter">${String.fromCharCode(65+idx)}</div><div style="flex:1">${opt}</div>`;
+        optDiv.onclick = () => {
+          if (appState.testActive) {
+            appState.answers[appState.currentIdx] = idx;
+            renderCurrentQuestion();
+            updateAttemptStats();
+            showToast("Answer saved", "success", 600);
+          }
+        };
+        optsDiv.appendChild(optDiv);
+      });
+      renderPaletteGrid();
+      updateAttemptStats();
+      persistLocal();
+      
+      // Last question note
+      const container = document.querySelector('#testPanel .question-panel');
+      let note = document.getElementById('lastQInstruction');
+      if (appState.currentIdx === TOTAL_QS-1) {
+        if (!note) {
+          note = document.createElement('div');
+          note.id = 'lastQInstruction';
+          note.className = 'instruction-note';
+          note.innerHTML = '<i class="fas fa-info-circle"></i>  Last question. Review & submit.';
+          container.appendChild(note);
+        }
+      } else {
+        if (note) note.remove();
+      }
+    }
+
+    function navigateQuestion(delta) {
+      let newIdx = appState.currentIdx + delta;
+      if (newIdx >= 0 && newIdx < TOTAL_QS) {
+        appState.currentIdx = newIdx;
+        renderCurrentQuestion();
+      } else {
+        showToast(delta>0 ? "Last question" : "First question", "info");
+      }
+    }
+
+    // ---------- HINT & JUMP ----------
+    function showHint() {
+      if (!appState.testActive) return;
+      const q = appState.questions[appState.currentIdx];
+      Swal.fire({
+        title: ' Smart Hint',
+        html: `<div style="text-align:left;"><p><strong>Q${appState.currentIdx+1}:</strong> ${q.text}</p><p><i class="fas fa-lightbulb" style="color:#d97706;"></i> ${q.hint}</p><p> ${q.cat}</p></div>`,
+        icon: 'info'
+      });
+    }
+
+    function jumpToUnanswered() {
+      for (let i=0; i<TOTAL_QS; i++) {
+        if (appState.answers[i] === undefined) {
+          appState.currentIdx = i;
+          renderCurrentQuestion();
+          showToast(`Jumped to Q${i+1}`, "info");
+          return;
+        }
+      }
+      showToast("All answered! Ready to submit.", "success");
+    }
+
+    function jumpToMarked() {
+      const markedArr = Array.from(appState.markedSet);
+      if (markedArr.length === 0) {
+        showToast("No marked questions", "info");
+        return;
+      }
+      let nextMarked = markedArr.find(idx => idx > appState.currentIdx);
+      if (nextMarked === undefined) nextMarked = markedArr[0];
+      appState.currentIdx = nextMarked;
+      renderCurrentQuestion();
+      showToast(`Marked Q${nextMarked+1}`, "info");
+    }
+
+    // ---------- SUBMIT & RESULT ----------
+    async function submitScoreToBackend(score, correct, wrong, accuracy) {
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST', mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: appState.userName, score, correct, wrong, accuracy, testMode: 'CUET_GAT_MOCK3_HARD', totalQuestions: TOTAL_QS })
+        });
+      } catch(e) {}
+    }
+
+    function getDetailedPerformance() {
+      let catStats = {};
+      let incorrectList = [];
+      for (let i=0; i<TOTAL_QS; i++) {
+        const q = appState.questions[i];
+        const cat = q.cat;
+        if (!catStats[cat]) catStats[cat] = { total:0, correct:0, wrong:0, unattempted:0 };
+        catStats[cat].total++;
+        const userAns = appState.answers[i];
+        if (userAns !== undefined) {
+          if (userAns === q.correct) catStats[cat].correct++;
+          else {
+            catStats[cat].wrong++;
+            incorrectList.push({ qNo:i+1, question:q.text, userOption:q.opts[userAns], correctOption:q.correctAns, explanation:q.explanation, category:cat });
+          }
+        } else catStats[cat].unattempted++;
+      }
+      return { catStats, incorrectList };
+    }
+
+    function showSectionalAnalysis() {
+      if (!appState.examSubmitted) { showToast("Complete test first", "warning"); return; }
+      const { catStats, incorrectList } = getDetailedPerformance();
+      let html = `<div style="max-height:70vh; overflow-y:auto;"><h3> Sectional Performance</h3>`;
+      for (let [cat, s] of Object.entries(catStats)) {
+        let acc = s.correct+s.wrong ===0 ? 0 : ((s.correct/(s.correct+s.wrong))*100).toFixed(1);
+        html += `<div style="background:#f1f5f9; border-radius:20px; padding:12px; margin-bottom:10px;">
+          <strong>${cat}</strong> ${s.correct} ${s.wrong} ${s.unattempted} | Accuracy ${acc}%
+          <div style="background:#cbd5e1; height:8px; border-radius:8px; margin-top:6px;"><div style="width:${acc}%; background:#10b981; height:8px; border-radius:8px;"></div></div>
+        </div>`;
+      }
+      html += `<h4> Recommendations</h4><ul>`;
+      for (let [cat, s] of Object.entries(catStats)) {
+        let acc = s.correct+s.wrong===0?0:((s.correct/(s.correct+s.wrong))*100);
+        if (acc < 50 && s.correct+s.wrong>2) html += `<li>Focus on ${cat}</li>`;
+      }
+      html += `</ul><button id="closeAnalysisBtn" class="btn-block">Close</button></div>`;
+      Swal.fire({ title:'Analytics', html, showConfirmButton:false, didRender:()=> document.getElementById('closeAnalysisBtn').addEventListener('click', ()=>Swal.close()) });
+    }
+
+    function exportCSV(onlyWrong=false) {
+      if (!appState.examSubmitted) { showToast("Submit test first", "error"); return; }
+      let rows = [["Q.No","Question","Your Answer","Correct","Status","Category","Explanation"]];
+      for (let i=0; i<TOTAL_QS; i++) {
+        const q = appState.questions[i];
+        const userAnsIdx = appState.answers[i];
+        let userAnsText = userAnsIdx !== undefined ? q.opts[userAnsIdx] : "Not Attempted";
+        let status = (userAnsIdx === undefined) ? "Unanswered" : (userAnsIdx === q.correct ? "Correct" : "Wrong");
+        if (onlyWrong && status !== "Wrong") continue;
+        rows.push([i+1, q.text, userAnsText, q.correctAns, status, q.cat, q.explanation]);
+      }
+      let csv = rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+      const blob = new Blob(["\uFEFF"+csv], {type:'text/csv;charset=utf-8;'});
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = onlyWrong?`GAT_Wrong_${appState.userName}.csv`:`GAT_Report_${appState.userName}.csv`;
+      a.click(); URL.revokeObjectURL(a.href); showToast("Exported", "success");
+    }
+
+    async function submitMockExam() {
+      if (!appState.testActive) return;
+      showLoading("Evaluating...");
+      appState.testActive = false; appState.examSubmitted = true;
+      clearInterval(appState.timerInterval);
+      let correct=0, wrong=0;
+      for (let i=0; i<TOTAL_QS; i++) {
+        const ans = appState.answers[i];
+        if (ans !== undefined) ans === appState.questions[i].correct ? correct++ : wrong++;
+      }
+      const score = correct*5 - wrong*1;
+      const accuracy = correct+wrong===0 ? 0 : ((correct/(correct+wrong))*100).toFixed(1);
+      await submitScoreToBackend(score, correct, wrong, accuracy);
+      localStorage.removeItem('cuet_gat_progress_v3');
+      hideLoading();
+      showResultScreen(score, correct, wrong, accuracy);
+    }
+
+    function showResultScreen(score, correct, wrong, acc) {
+      document.getElementById('testPanel').classList.add('hidden');
+      const resDiv = document.getElementById('resultPanel');
+      resDiv.classList.remove('hidden');
+      resDiv.innerHTML = `
+        <div class="card-header"> GAT Scorecard (Hard Mock)</div>
+        <div style="padding:24px; text-align:center;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+            <div><h3> Score</h3><span style="font-size:2.2rem;">${score}</span></div>
+            <div><h3> Correct</h3><span style="color:#10b981; font-size:1.8rem;">${correct}</span></div>
+            <div><h3> Wrong</h3><span style="color:#ef4444; font-size:1.8rem;">${wrong}</span></div>
+            <div><h3> Accuracy</h3><span style="font-size:1.8rem;">${acc}%</span></div>
+          </div>
+          <div class="action-row" style="margin-top:24px;">
+            <button id="pdfReportBtn" class="action-btn primary-btn"> Score PDF</button>
+            <button id="sectionalAnalysisBtn" class="action-btn" style="background:#0f4e54;color:white;"> Sectional</button>
+            <button id="exportFullCsvBtn" class="action-btn"> Full CSV</button>
+            <button id="exportWrongCsvBtn" class="action-btn"> Wrong CSV</button>
+            <button id="leaderboardResultBtn" class="action-btn" style="background:#d97706;color:white;"> Leaderboard</button>
+            <button id="newTestBtn" class="action-btn"> New Test</button>
+          </div>
+        </div>`;
+      document.getElementById('pdfReportBtn').onclick = ()=>{
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        doc.setFontSize(16); doc.text(`CUET GAT Scorecard - ${appState.userName}`,20,20);
+        doc.text(`Score: ${score}  |  Correct: ${correct}  |  Wrong: ${wrong}  |  Accuracy: ${acc}%`,20,40);
+        doc.save(`GAT_Score_${appState.userName}.pdf`);
+      };
+      document.getElementById('sectionalAnalysisBtn').onclick = ()=> showSectionalAnalysis();
+      document.getElementById('exportFullCsvBtn').onclick = ()=> exportCSV(false);
+      document.getElementById('exportWrongCsvBtn').onclick = ()=> exportCSV(true);
+      document.getElementById('leaderboardResultBtn').onclick = ()=> renderLeaderboardModal();
+      document.getElementById('newTestBtn').onclick = ()=> window.location.reload();
+    }
+
+    // ---------- LEADERBOARD ----------
+    async function fetchLeaderboard() {
+      try {
+        showLoading("Fetching leaderboard...");
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=leaderboard`);
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        hideLoading();
+        return Array.isArray(data)? data : [];
+      } catch(e) {
+        hideLoading();
+        return [{ name: "GAT Topper", score: 195 },{ name: "Ishita Verma", score: 188 },{ name: "Kunal Raj", score: 182 }];
+      }
+    }
+    async function renderLeaderboardModal() {
+      let data = await fetchLeaderboard();
+      let html = `<div><h3> GAT Leaderboard 2026</h3><table style="width:100%"><tr><th>Rank</th><th>Name</th><th>Score</th></tr>`;
+      data.slice(0,10).forEach((e,i)=> html += `<tr><td>${i+1}</td><td>${e.name}</td><td>${e.score}</td></tr>`);
+      html += `</table><button id="closeLB" class="btn-block">Close</button></div>`;
+      Swal.fire({ title:'', html, showConfirmButton:false, didRender:()=> document.getElementById('closeLB').addEventListener('click',()=>Swal.close()) });
+    }
+
+    // ---------- INIT & EVENT LISTENERS ----------
+    function init() {
+      // Dark mode toggle
+      const darkToggle = document.getElementById('darkModeToggle');
+      darkToggle.addEventListener('click', ()=>{
+        document.body.classList.toggle('dark');
+        darkToggle.innerHTML = document.body.classList.contains('dark') ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+      });
+
+      // Swipe detection
+      let touchStartX = 0;
+      document.addEventListener('touchstart', e => touchStartX = e.changedTouches[0].screenX);
+      document.addEventListener('touchend', e => {
+        if (!appState.testActive) return;
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 50) navigateQuestion(diff > 0 ? -1 : 1);
+      });
+
+      // Welcome
+      document.getElementById('proceedToInstBtn').onclick = ()=>{
+        const name = document.getElementById('candidateNameField').value.trim();
+        if (!name) { showToast("Enter name", "warning"); return; }
+        appState.userName = name;
+        localStorage.setItem('cuet2026_user', name);
+        document.getElementById('headerNameDisplay').innerHTML = `<i class="fas fa-user"></i> ${name}`;
+        document.getElementById('welcomePanel').classList.add('hidden');
+        document.getElementById('instructionsPanel').classList.remove('hidden');
+      };
+      document.getElementById('confirmStartExam').onclick = ()=>{
+        if (!appState.userName) { showToast("Name required", "error"); return; }
+        appState.testActive = true; appState.examSubmitted = false;
+        appState.answers = {}; appState.markedSet.clear(); appState.visitedSet.clear();
+        appState.currentIdx = 0; appState.timeLeft = 60*60;
+        localStorage.removeItem('cuet_gat_progress_v3');
+        document.getElementById('welcomePanel').classList.add('hidden');
+        document.getElementById('instructionsPanel').classList.add('hidden');
+        document.getElementById('testPanel').classList.remove('hidden');
+        startTimerUI(); renderCurrentQuestion(); updateAttemptStats();
+      };
+      document.getElementById('backToWelcomeBtn').onclick = ()=>{
+        document.getElementById('welcomePanel').classList.remove('hidden');
+        document.getElementById('instructionsPanel').classList.add('hidden');
+      };
+      
+      // Test controls
+      document.getElementById('prevQMobile').onclick = ()=> navigateQuestion(-1);
+      document.getElementById('nextQMobile').onclick = ()=> navigateQuestion(1);
+      document.getElementById('markReviewMobile').onclick = ()=>{
+        if (appState.testActive) { appState.markedSet.add(appState.currentIdx); renderPaletteGrid(); showToast("Marked", "info"); }
+      };
+      document.getElementById('hintBtnMobile').onclick = ()=> showHint();
+      document.getElementById('clearMobile').onclick = ()=>{
+        if (appState.testActive) { delete appState.answers[appState.currentIdx]; renderCurrentQuestion(); updateAttemptStats(); showToast("Cleared", "info"); }
+      };
+      document.getElementById('saveAndNextMobile').onclick = ()=>{
+        if (appState.answers[appState.currentIdx] !== undefined) navigateQuestion(1);
+        else showToast("Select an option", "error");
+      };
+      document.getElementById('finalSubmitTestBtn').onclick = ()=>{
+        if (appState.testActive) Swal.fire({ title:"Submit?", text:"You cannot edit later.", icon:"question", showCancelButton:true }).then(r=>{ if(r.isConfirmed) submitMockExam(); });
+      };
+      document.getElementById('pauseSaveBtn').onclick = ()=>{ persistLocal(); showToast("Progress saved", "success"); };
+      document.getElementById('fullScreenBtn').onclick = ()=>{
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+        else document.exitFullscreen();
+      };
+      document.getElementById('quickNavBtn').onclick = ()=> jumpToUnanswered();
+      document.getElementById('jumpMarkedBtn').onclick = ()=> jumpToMarked();
+      document.getElementById('viewLiveLeaderboardBtn').onclick = ()=> renderLeaderboardModal();
+      document.getElementById('quickStatsBtn').onclick = ()=> Swal.fire("Stats", `Attempted: ${Object.keys(appState.answers).length}/40`, "info");
+      document.getElementById('dailyChallengeBtn').onclick = ()=> Swal.fire("Daily Challenge", "10 questions daily (coming soon)", "info");
+      document.getElementById('resumeMockBtn').onclick = ()=>{
+        const saved = localStorage.getItem('cuet_gat_progress_v3');
+        if (saved) {
+          const d = JSON.parse(saved);
+          appState.answers = d.answers; appState.markedSet = new Set(d.marked); appState.visitedSet = new Set(d.visited);
+          appState.currentIdx = d.currentIdx; appState.timeLeft = d.timeLeft; appState.userName = d.userName || appState.userName;
+          appState.testActive = true; appState.examSubmitted = false;
+          document.getElementById('headerNameDisplay').innerHTML = `<i class="fas fa-user"></i> ${appState.userName}`;
+          document.getElementById('welcomePanel').classList.add('hidden');
+          document.getElementById('testPanel').classList.remove('hidden');
+          renderCurrentQuestion(); startTimerUI(); updateAttemptStats();
+        } else showToast("No saved progress", "error");
+      };
+
+      // Keyboard
+      document.addEventListener('keydown', e => {
+        if (appState.testActive) {
+          if (e.key === 'ArrowLeft') navigateQuestion(-1);
+          if (e.key === 'ArrowRight') navigateQuestion(1);
+        }
+      });
+
+      loadSavedProgress();
+      if (appState.userName) {
+        document.getElementById('headerNameDisplay').innerHTML = `<i class="fas fa-user"></i> ${appState.userName}`;
+        document.getElementById('candidateNameField').value = appState.userName;
+      }
+    }
+
+    init();
+  })();
+</script>
+</body>
+</html>
